@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.zip binary
+*.sqlite3 binary
+*.fbx binary
+*.stl binary
+examples/*.txt text eol=lf
+web/codes.txt text eol=lf
