@@ -1,0 +1,38 @@
+# MANUS-VI Station
+
+[スタジオ](https://riluchi.github.io/MANUS-VI/) · [Releases](https://github.com/Riluchi/MANUS-VI/releases)
+
+MANUS-VI があるワールドで、ひとつのペンを順番に使って遊びます。ワールドの紹介シーン「夕凪の線」は検証中です。ここではワールドの公開URLやアップロード済みの状態を案内していません。
+
+## ワールド制作者の手順
+
+1. VCC の Worlds プロジェクトを用意します。検証環境は Windows、Unity 2022.3.22f1、VRChat SDK Base / Worlds 3.10.6、[QvPen 3.3.15](https://github.com/ureishi/QvPen/releases/tag/v3.3.15) です。QvPen とSDKは個別に導入します。旧AI Trail Penと一部のスクリプトやGUIDを共有するので、既存プロジェクトは複製で試してください。
+2. 配布用の `MANUS-VI.unitypackage` を **Assets → Import Package → Custom Package…** から読み込み、**Tools → MANUS-VI → Add Drawing Station** で配置します。ワールド内にSDKのレイヤー・衝突設定とUI用EventSystemが必要です。ペンの床下待機位置がリスポーン判定より上にあることを確認してください。
+3. Windowsの **Build & Test** から試します。まず紹介ワールドとは別に、ワールド作者が設置したステーションで下記のチェックを行います。
+
+## 初めて遊ぶとき
+
+- **Take pen** で借ります。ほかの人が使っている間は待ちます。絵を残して **Return pen** で返却できます。**Hide for me** は自分の画面だけの切替です。
+- **Sail / Owl / Snow / Demon Core / King / Orrery** は組み込みの作例です。**Quiz** の答えは描き終わってから確認します。
+- 作品帖の番号を使うときは、2D・3Dを先に合わせます。**Load code** は内容を入力欄に読み込む操作です。モードと筆数を確認し、**Run text** を押します。
+- 自作データは1回分のTXTを手動で貼れます。3Dでは始点をつかんで位置と向きを決め、離してから再生します。中止は **Stop**、消去は **Clear**。前の絵が消えてから次の絵を再生します。
+
+## 公開前のチェック
+
+| 条件 | 確認したいこと |
+| --- | --- |
+| 通常版・PC | 案内が読め、クリックできる。帆船の16筆が分離し、消去後も再生可能 |
+| 通常版・HMD | 椅子、手の届く範囲、操作盤の読みやすさ、始点を持った時と離した時の挙動、左右の目での見え方 |
+| 2人・別PC | 後から来た人が借りられ、貸出中の別の人が上書きや消去をできない。返却後は絵を残したまま交代できる |
+| 切断・放置 | 借主の退室、貸出を管理している人の退室、放置、同時操作から復帰できる |
+| 貼り付け | Webのフクロウを入力し、最後が `U` であることを確認。231筆・1,393点。中止、消去、再実行を別々に試す |
+| 作品番号 | 100001と300001を正しいモードで読み込む。未登録番号・誤モード・通信不能で下書きが消えない |
+| 3D | 置いた始点と向きが他者に一致する。描画後は固定され、消去で再び移動可能 |
+| 途中参加 | 完成後に別クライアントから入り、全筆と各筆内の点順を比較。列挙順、復元時間と欠損は別々に記録 |
+| 個別の非表示 | 非表示中の人だけが見えなくなり、復帰時に描画が戻る。観測者の絵は変化しない |
+
+[VRChat InputField](https://creators.vrchat.com/worlds/udon/ui-events/#inputfield)の制限に合わせ、Webと配布ツールはCRLF換算で最大16,000文字です。[String Loading](https://creators.vrchat.com/worlds/udon/string-loading/) 用の作品帖は固定URLの `https://riluchi.github.io/MANUS-VI/codes.txt` です。取得先の設定とクライアントの通信環境に左右されます。ローカルの完了表示で他人への同期は判定できません。途中参加の確認は同一インスタンス内で行い、閉じたインスタンスの保存機能とは区別します。
+
+## English
+
+Install the pinned SDK and QvPen in a clean VCC Worlds project, then import the station Unity package. Use **Tools → MANUS-VI → Add Drawing Station**, check the floor, respawn height, SDK layers and UI event system. Use **Build & Test** on PC. Test the borrowing and handoff flow with multiple real participants, including a late joiner, before uploading your world. The ledger coordinates normal players. It is not an access-control boundary for modified clients. No SDK or QvPen binaries are redistributed.
