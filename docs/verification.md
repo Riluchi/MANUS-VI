@@ -35,6 +35,14 @@
 - **3人目の途中参加**。別の試行で、帆船完成後にCが入室。16筆・99点と各筆の進む方向が一致しました。Cの線オブジェクトは16筆目、1〜15筆目の順で並びました。途中参加で完成図は復元されても、筆を描いた順序の再現は保証していません。
 - **3クライアントで再試行**。初回は途中参加後の3D試験でBが終了したので失敗として記録しています。別の部屋でやり直し、3人とも返却・交代・消去・3D立方体の計測を完了。全員で6筆18点と原点の位置・向きが一致しました。Cの帆船の列挙順に上記の差があり、総合判定は `ORDER_DIFFERENCE` です。
 
+### キングを残したまま管理者が退室する
+
+Aがペンを借りて公開番号300001を取得。始点の位置を約36 cmずらし、向きも変更してから再生しました。ここでは持ち手を離した位置を診断スクリプトで設定しています。人が掴んだ状態の操作性は別の確認項目です。
+
+1. 最初のA・Bがキングの全34筆775点を照合した後、Cが入室。3人で固定した原点の位置・回転、全点と各筆の進む向きが一致しました。Cの列挙順は34筆目、1〜33筆目でした。
+2. ペンを借りたままのAを終了。Bが貸出管理を引き継ぎ、Cが新たにペンを取得しました。Aの退室直後とCの借用後も、B・Cともキングの位置・向きと全点を維持。Cの列挙順の差は残りました。
+3. Cが消去すると2人とも線が0筆になって固定が解除されました。2Dへ切り替え、帆船の16筆99点を両者で同じ順に確認しました。
+
 ### 長い入力と退室時の挙動
 
 | 試験 | 計測したこと |
@@ -47,11 +55,11 @@
 
 計測値は1台のWindows PCでの観測例です。端末性能や回線による違いがあります。
 
-[抜粋した観測データ](replay.json)には参加者の名前やログ本文を含めていません。座標の区切りは点内がカンマ、同じ筆の中が `/`、筆と筆の間が `|` です。2Dはボード座標、3Dは固定した原点からのmmです。`pose` は位置mmとクォータニオンの各成分を10万倍した整数です。時刻は各クライアントの計測開始からの経過です。`node --test tests/engine/captures.test.mjs` で元作品と突き合わせられます。このコマンドは記録の再照合だけを行います。
+[抜粋した観測データ](replay.json)には参加者の名前やログ本文を含めていません。長い作品を含む試験では、各筆の座標列を取得順でつないだSHA-256を `enumeration`、辞書順でつないだSHA-256を `geometry` としています。座標の区切りは点内がカンマ、同じ筆の中が `/`、筆と筆の間が `|` です。2Dはボード座標、3Dは固定した原点からのmmです。`pose` は位置mmとクォータニオンの各成分を10万倍した整数です。時刻は各クライアントの計測開始からの経過です。`node --test tests/engine/captures.test.mjs` で元作品と突き合わせられます。このコマンドは記録の再照合だけを行います。
 
 ## 未検証・人によるレビュー待ち
 
-- 通常の紹介ワールドでのPCとHMDの操作感、別PC間の描画・交代・途中参加、操作盤のキーボード貼り付け、回線障害後の復帰、ペンの貸出を管理するプレイヤー自身の退室、異なる環境での到着時間。VRChatへの公開アップロードは保留中です。
+- 通常の紹介ワールドでのPCとHMDの操作感、別PC間の描画・交代・途中参加、操作盤のキーボード貼り付け、回線障害後の復帰、異なる環境での到着時間。VRChatへの公開アップロードは保留中です。
 - 実機でのスマホ、スタンドアロンVR、独自HTTPS配信先、異なる信頼設定の参加者による作品番号の利用。ブラウザの画面幅試験やClientSimの取得試験はこれらの代用になりません。
 - プラグイン版の公式ディレクトリ掲載・審査、各利用環境の自動スキル選択。配布ZIPとGitHub上の単体スキルから試せます。
 
@@ -63,4 +71,4 @@
 
 ## English
 
-The station and source were tested in fresh Unity projects. The two-client diagnostic completed the lending, denial, clear and 3D handoff checks on one Windows PC. A third client restored all 16 sail strokes and 99 points in a different object order. The first three-client run lost a participant. All three finished on the next run, with matching cube geometry and origin. A separate trial restored all 231 owl strokes and 1,393 points for a late joiner with the same last-stroke-first enumeration difference. Local hiding, real-time expiry and recovery after the writer quit during drawing were observed. A single-client trial also loaded two published codes into an empty preview before explicit playback. Review the normal world on independent PCs and a headset before publication. The [recorded observations](replay.json) are scoped to the diagnostic local world.
+The station and source were tested in fresh Unity projects. The two-client diagnostic completed the lending, denial, clear and 3D handoff checks on one Windows PC. A third client restored all 16 sail strokes and 99 points in a different object order. The first three-client run lost a participant. All three finished on the next run, with matching cube geometry and origin. A separate trial restored all 231 owl strokes and 1,393 points for a late joiner with the same last-stroke-first enumeration difference. Local hiding, real-time expiry and recovery after the writer quit during drawing were observed. A single-client trial also loaded two published codes without starting a drawing. In a three-client run, the relocated King retained its pose and all 775 points after the original artist and manager left. The late joiner then borrowed the pen, cleared the drawing and replayed a 2D sail. Review the normal world on independent PCs and a headset before publication. The [recorded observations](replay.json) are scoped to the diagnostic local world.

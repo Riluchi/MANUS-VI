@@ -110,3 +110,41 @@ test("Long input, local visibility, late drawing, idle and mid-stroke disconnect
     assert.equal(log["15/DONE"].ink,16);
   }
 });
+
+test("A late joiner keeps the relocated King as the first manager leaves, then clears and redraws",()=>{
+  const {pose}=data,king=strokes("examples/King.txt");
+  const digest=paths=>createHash("sha256").update(paths.join("|")).digest("hex");
+  assert.equal(pose.status,"ORDER_DIFFERENCE");
+  assert.equal(pose.newManager,2);
+  assert.deepEqual(pose.orderDifferences,["3/5/KING","3/7/KING","3/8/KING"]);
+  assert.notDeepEqual(pose.initialPose.slice(0,3),pose.drawingPose.slice(0,3));
+  assert.notDeepEqual(pose.initialPose.slice(3),pose.drawingPose.slice(3));
+  assert.deepEqual(pose.events["1"]["3/RUN"].pose,pose.drawingPose);
+  assert.equal(pose.events["1"]["6/RETIRE"].manager,1);
+  const snapshots=["1/3/KING","1/5/KING","2/3/KING","2/5/KING","2/7/KING","2/8/KING",
+    "2/11/SAIL","3/5/KING","3/7/KING","3/8/KING","3/11/SAIL"];
+  assert.deepEqual(Object.keys(pose.measurements).sort(),snapshots.sort());
+  for(const name of snapshots){
+    const rec=pose.measurements[name], sample=name.endsWith("KING")?king:sail;
+    const movedLast=pose.orderDifferences.includes(name);
+    assert.equal(rec.strokes,sample.length);
+    assert.equal(rec.points,sample===king?775:99);
+    assert.ok(rec.maxResidualUmCeiling<1000);
+    assert.equal(rec.geometry,digest([...sample].sort()));
+    assert.equal(rec.enumeration,digest(movedLast?[sample.at(-1),...sample.slice(0,-1)]:sample));
+    const event=pose.events[name[0]][name.slice(2)];
+    if(sample===king){
+      assert.deepEqual(event.pose,pose.drawingPose);
+      assert.equal(event.locked,1);
+    }
+  }
+  for(const id of ["2","3"]){
+    const log=pose.events[id];
+    assert.equal(log["6/RELEASED"].revision,2);
+    assert.equal(log["7/KING"].manager,2);
+    assert.equal(log["8/KING"].revision,3);
+    assert.equal(log["9/EMPTY"].strokes,0);
+    assert.equal(log["9/EMPTY"].locked,0);
+    assert.equal(log["12/DONE"].strokes,16);
+  }
+});

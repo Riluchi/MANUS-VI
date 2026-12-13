@@ -1184,5 +1184,426 @@
     "inputToVerifiedVisibleMs": 50638,
     "visualReview": false,
     "manualPaste": false
+  },
+  "pose": {
+    "status": "ORDER_DIFFERENCE",
+    "scope": "Same PC, local VRChat, catalog 300001, scripted 3D relocation. No manual grip or VR display test.",
+    "events": {
+      "1": {
+        "1/TAKEN": {
+          "ms": 21823,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 1,
+          "revision": 1
+        },
+        "2/MODE": {
+          "ms": 24623,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 1,
+          "revision": 1
+        },
+        "3/REQUEST": {
+          "ms": 26179,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 1,
+          "revision": 1
+        },
+        "3/BEFORE": {
+          "ms": 26648,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 1,
+          "revision": 1,
+          "pose": [
+            4189,
+            800,
+            992,
+            0,
+            22495,
+            0,
+            97437
+          ]
+        },
+        "3/RUN": {
+          "ms": 28671,
+          "strokes": 0,
+          "locked": 1,
+          "manager": 1,
+          "revision": 1,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "3/KING": {
+          "ms": 48910,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 1,
+          "revision": 1,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "4/READY_LATE": {
+          "ms": 49221,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 1,
+          "revision": 1
+        },
+        "5/KING": {
+          "ms": 70707,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 1,
+          "revision": 1,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "6/RETIRE": {
+          "ms": 75997,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 1,
+          "revision": 1
+        }
+      },
+      "2": {
+        "1/TAKEN": {
+          "ms": 5249,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 1,
+          "revision": 1
+        },
+        "2/MODE": {
+          "ms": 8050,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 1,
+          "revision": 1
+        },
+        "3/KING": {
+          "ms": 32167,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 1,
+          "revision": 1,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "5/KING": {
+          "ms": 53953,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 1,
+          "revision": 1,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "6/RELEASED": {
+          "ms": 94088,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 2,
+          "revision": 2
+        },
+        "7/KING": {
+          "ms": 101246,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 2,
+          "revision": 2,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "8/KING": {
+          "ms": 110737,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 2,
+          "revision": 3,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "9/EMPTY": {
+          "ms": 115560,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 2,
+          "revision": 3
+        },
+        "10/MODE": {
+          "ms": 118204,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 2,
+          "revision": 3
+        },
+        "11/SAIL": {
+          "ms": 126607,
+          "strokes": 16,
+          "locked": 0,
+          "manager": 2,
+          "revision": 3
+        },
+        "12/DONE": {
+          "ms": 126762,
+          "strokes": 16,
+          "locked": 0,
+          "manager": 2,
+          "revision": 3
+        }
+      },
+      "3": {
+        "5/KING": {
+          "ms": 9470,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 1,
+          "revision": 1,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "6/RELEASED": {
+          "ms": 46809,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 2,
+          "revision": 2
+        },
+        "7/KING": {
+          "ms": 53968,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 2,
+          "revision": 2,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "8/KING": {
+          "ms": 64699,
+          "strokes": 34,
+          "locked": 1,
+          "manager": 2,
+          "revision": 3,
+          "pose": [
+            4280,
+            1070,
+            1220,
+            -4982,
+            52411,
+            10180,
+            84407
+          ]
+        },
+        "9/EMPTY": {
+          "ms": 68277,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 2,
+          "revision": 3
+        },
+        "10/MODE": {
+          "ms": 70766,
+          "strokes": 0,
+          "locked": 0,
+          "manager": 2,
+          "revision": 3
+        },
+        "11/SAIL": {
+          "ms": 79167,
+          "strokes": 16,
+          "locked": 0,
+          "manager": 2,
+          "revision": 3
+        },
+        "12/DONE": {
+          "ms": 79478,
+          "strokes": 16,
+          "locked": 0,
+          "manager": 2,
+          "revision": 3
+        }
+      }
+    },
+    "measurements": {
+      "1/3/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": true,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "88379c6f7e7512ebb0e50695ea5ccfead9703d2e3254fc13530281a8cd0d3129"
+      },
+      "1/5/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": true,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "88379c6f7e7512ebb0e50695ea5ccfead9703d2e3254fc13530281a8cd0d3129"
+      },
+      "2/3/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": true,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "88379c6f7e7512ebb0e50695ea5ccfead9703d2e3254fc13530281a8cd0d3129"
+      },
+      "2/5/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": true,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "88379c6f7e7512ebb0e50695ea5ccfead9703d2e3254fc13530281a8cd0d3129"
+      },
+      "2/7/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": true,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "88379c6f7e7512ebb0e50695ea5ccfead9703d2e3254fc13530281a8cd0d3129"
+      },
+      "2/8/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": true,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "88379c6f7e7512ebb0e50695ea5ccfead9703d2e3254fc13530281a8cd0d3129"
+      },
+      "2/11/SAIL": {
+        "points": 99,
+        "strokes": 16,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": true,
+        "geometry": "6ca19218b0023f7f8ce418b48713fd91991368bfa5da68be33e4898f596332e5",
+        "enumeration": "92634ce5355264eace77d97f887c6ab7150761f3e9d603d2cb451190dca7c990"
+      },
+      "3/5/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": false,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "605f44d84c94023289cdfd8a0b848ea94ea788cc46566dddf1bf09c6f3503336"
+      },
+      "3/7/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": false,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "605f44d84c94023289cdfd8a0b848ea94ea788cc46566dddf1bf09c6f3503336"
+      },
+      "3/8/KING": {
+        "points": 775,
+        "strokes": 34,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": false,
+        "geometry": "54dddd6a77b0f05e5b8f577fd3e6a0389da8fdd8f4d69a672bfcedb68fdd3353",
+        "enumeration": "605f44d84c94023289cdfd8a0b848ea94ea788cc46566dddf1bf09c6f3503336"
+      },
+      "3/11/SAIL": {
+        "points": 99,
+        "strokes": 16,
+        "maxResidualUmCeiling": 0,
+        "orderMatches": true,
+        "geometry": "6ca19218b0023f7f8ce418b48713fd91991368bfa5da68be33e4898f596332e5",
+        "enumeration": "92634ce5355264eace77d97f887c6ab7150761f3e9d603d2cb451190dca7c990"
+      }
+    },
+    "orderDifferences": [
+      "3/5/KING",
+      "3/7/KING",
+      "3/8/KING"
+    ],
+    "initialPose": [
+      4189,
+      800,
+      992,
+      0,
+      22495,
+      0,
+      97437
+    ],
+    "drawingPose": [
+      4280,
+      1070,
+      1220,
+      -4982,
+      52411,
+      10180,
+      84407
+    ],
+    "newManager": 2
   }
 }
