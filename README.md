@@ -23,6 +23,10 @@
 
 **ワールドを知らない人へ**　このページから試せるのはブラウザのプレビューです。ワールド内での再生には、MANUS-VIを設置したワールドが必要です。紹介ワールド「夕凪の線」は実機レビュー中で、公開ワールドへのリンクはまだありません。
 
+[![夕凪の線でフクロウを描いた様子。Unity ClientSimのゲームカメラ](docs/station.png)](docs/world.md)
+
+*紹介ワールドでの表示例（Unity ClientSim）。周囲の建物と湖は配布ステーションの範囲外です。*
+
 ## 何を作りますか
 
 | やりたいこと | 入口 |
@@ -34,6 +38,7 @@
 | FBXやSTLの稜線を描きたい | Windows用の [Drawing Studio](docs/portable/README.md) |
 | Codexから直接描きたい | [2D・3Dスキルの導入](docs/portable/README.md) · [プラグイン版](docs/portable/plugin.md) |
 | ワールドに置きたい | [Unity用ステーションの導入と検証](docs/world.md) |
+| スマホから6桁で自作の絵を渡したい | 主催者が用意した[招待制イベント](docs/relay.md)で利用 |
 
 ### AIを使う人へ
 
@@ -70,6 +75,21 @@ $skill-installer で Riluchi/MANUS-VI の skills/manus-vi-2d と skills/manus-vi
 | [雪の結晶](https://riluchi.github.io/MANUS-VI/#100004) | 2D | 100004 | [Snow](examples/Snow.txt) |
 | [チェスのキング](https://riluchi.github.io/MANUS-VI/#300001) | 3D | 300001 | [King](examples/King.txt) |
 | [天球儀](https://riluchi.github.io/MANUS-VI/#300002) | 3D | 300002 | [Orbit](examples/Orbit.txt) |
+
+[スキルで作った追加2作品](examples/atelier/)の「星図で眠る猫」と「遊覧気球」には、制作スクリプトとTXTもあります。手を加えてみたい方はここから始められます。
+
+## ダウンロード
+
+| 配布物 | 内容 |
+|---|---|
+| [オフライン版](https://github.com/Riluchi/MANUS-VI/releases/latest/download/MANUS-VI.html) | HTMLを保存してブラウザで開く。辞書と作例を内蔵 |
+| [作品集](https://github.com/Riluchi/MANUS-VI/releases/latest/download/manus-vi-examples.zip) | 全8作品のTXT、AI向け指示文とクレジット |
+| [2Dスキル](https://github.com/Riluchi/MANUS-VI/releases/latest/download/manus-vi-2d.zip) ・ [3Dスキル](https://github.com/Riluchi/MANUS-VI/releases/latest/download/manus-vi-3d.zip) | Codexへの個別導入 |
+| [Drawing Studio](https://github.com/Riluchi/MANUS-VI/releases/latest/download/manus-vi-studio.zip) | Windows x64用。Python 3.10以上とTcl/Tkが必要 |
+| [Unity通常版](https://github.com/Riluchi/MANUS-VI/releases/latest/download/MANUS-VI.unitypackage) ・ [制作者版](https://github.com/Riluchi/MANUS-VI/releases/latest/download/MANUS-VI-Creator.unitypackage) | 通常版はステーション。制作者版は同じステーションとDrawing Studioの書出しメニュー。どちらか片方を導入 |
+| [イベント用](https://github.com/Riluchi/MANUS-VI/releases/latest/download/manus-vi-event.zip) | 主催者向け。Node.js 22以上で起動する招待制の一時配信ツール |
+
+[配布物の一覧とSHA-256](https://github.com/Riluchi/MANUS-VI/releases/latest) ・ [検証範囲と残っている確認](docs/verification.md)
 
 ## 仕様と配布
 

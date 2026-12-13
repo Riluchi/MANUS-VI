@@ -26,17 +26,24 @@ npm run offline
 npx playwright install chromium
 npm run test:ui
 node tests/ui/browser.mjs --site
+node tests/ui/relay.mjs
 ```
 
 `npm run check` は作例と命令文テンプレート、`npm test` は変換・境界・共有リンクなどを検証します。`npm run offline` で単体版 `dist/MANUS-VI.html` と公開用 `dist/site/` を生成します。公開版はスクリプトを1本にまとめ、ワールドから読み取る `codes.txt` のURLを維持します。ブラウザ試験は localhost と単体版を比較し、OSのクリップボードを変更しないよう書込みだけをテスト用に置き換えます。`node tests/ui/browser.mjs --live` は公開されたWeb版に対する読取・操作試験です。VRChatへの入力や同期試験は含みません。
 
 [Python版の再現手順](portable/build.md) · [言語とパーサー検査](language/README.md) · [ワールド動作確認](world.md)
 
+## 配布ファイルの更新
+
+- `npm run offline` の後に `python tools/extra_archives.py` で作品集とイベント用ZIPを作ります。`--check` を追加するとローカルで生成済みの2ファイルと照合します。
+- [制作者版のパッケージ照合と生成](../unity/Creator/README.md)は、同じバージョンの通常版とWindows版のDrawing Studioを使います。
+- ワールドのテストには [VRChat公式のBuild & Test手順](https://creators.vrchat.com/worlds/udon/using-build-test/)も参照してください。
+
 ## 作品帖の更新
 
 1. 使用許諾と表記を確かめます。作品のTXTはASCII、LF、単独の `U` の後に改行が1つです。末尾の改行を含めてCRLF換算16,000文字以内にします。作例を [examples](../examples/) に追加し、[catalog.mjs](../web/catalog.mjs) に未使用の6桁、ファイル名、日英のタイトルを登録します。番号を別作品に使い回さないでください。
 2. `npm run gallery` で [codes.txt](../web/codes.txt) を再生成します。ヘッダーは `@100001 2D` 形式で1行。直後にその作品の完全な命令文を置きます。全体をASCII 131,072文字までに制限します。番号の重複・不正な構文・長さ超過で検査は失敗します。採用前に公開物と同じ条件でプレビューしてください。
-3. 組み込み作品ボタンはUnity側にも個別のTextAssetがあります。作品帖の配信更新とUnityの再ビルドは別工程です。Web新作の番号を使うには、既存のワールドが対応する形式とカタログURLを参照している必要があります。
+3. 組み込みの6作はUnity側にも個別のTextAssetがあります。元の6作を編集した場合は両方を照合します。Webだけの追加作は重複のない別番号にし、作品数に連動した試験も更新します。作品帖の配信更新とUnityの再ビルドは別工程です。Web新作の番号を使うには、既存のワールドが対応する形式とカタログURLを参照している必要があります。
 4. 指示文を直したら `node tools/prompts.mjs` で配布用のテキストを再生成します。`node tools/art.mjs` は Snow と Orbit の2作品だけを再生成します。
 
-公開するのは `web/` の静的ファイルです。GitHub Pagesにアップロード機能やAPIキーを配置していません。開発中の個人用プロジェクト、認証情報、実機ログ、VRChat SDKとQvPenの実体は配布対象外です。
+GitHub Pagesへ展開するのは `web/` の内容から生成された `dist/site/` の静的ファイル5点です。GitHub Pagesにアップロード機能やAPIキーを配置していません。開発中の個人用プロジェクト、認証情報、実機ログ、VRChat SDKとQvPenの実体は配布対象外です。
