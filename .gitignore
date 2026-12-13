@@ -1,6 +1,7 @@
 .local/
 .venv/
 out/
+/output/pdf/*.html
 build/
 dist/
 node_modules/

@@ -41,6 +41,7 @@ const markup=source.replace("./app.mjs","./app.mjs?v="+version)
                    .replace("./studio.css","./studio.css?v="+version);
 for (const [name,body] of Object.entries({
   "index.html":markup,"mark.svg":load("web/mark.svg"),
-  "app.mjs":script,"studio.css":css,"codes.txt":catalog
+  "app.mjs":script,"studio.css":css,"codes.txt":catalog,
+  "guide.pdf":readFileSync(root+"output/pdf/MANUS-VI.pdf")
 }))writeFileSync(site+name,body);
 console.log("dist/site/",version);

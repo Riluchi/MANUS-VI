@@ -6,7 +6,7 @@
 
 **ひとつのお題を、みんなの見える線に。**
 
-[Webスタジオを開く](https://riluchi.github.io/MANUS-VI/) · [English](docs/en.md) · [ダウンロード](https://github.com/Riluchi/MANUS-VI/releases) · [描画命令](docs/language/README.md)
+[Webスタジオを開く](https://riluchi.github.io/MANUS-VI/) · [来場者用ガイド PDF](https://riluchi.github.io/MANUS-VI/guide.pdf) · [English](docs/en.md) · [ダウンロード](https://github.com/Riluchi/MANUS-VI/releases) · [描画命令](docs/language/README.md)
 
 </div>
 

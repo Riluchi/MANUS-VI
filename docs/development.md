@@ -46,4 +46,12 @@ node tests/ui/relay.mjs
 3. 組み込みの6作はUnity側にも個別のTextAssetがあります。元の6作を編集した場合は両方を照合します。Webだけの追加作は重複のない別番号にし、作品数に連動した試験も更新します。作品帖の配信更新とUnityの再ビルドは別工程です。Web新作の番号を使うには、既存のワールドが対応する形式とカタログURLを参照している必要があります。
 4. 指示文を直したら `node tools/prompts.mjs` で配布用のテキストを再生成します。`node tools/art.mjs` は Snow と Orbit の2作品だけを再生成します。
 
-GitHub Pagesへ展開するのは `web/` の内容から生成された `dist/site/` の静的ファイル5点です。GitHub Pagesにアップロード機能やAPIキーを配置していません。開発中の個人用プロジェクト、認証情報、実機ログ、VRChat SDKとQvPenの実体は配布対象外です。
+## 案内用の1枚を作り直す
+
+[配布用PDF](../output/pdf/MANUS-VI.pdf) は通常のビルドではそのまま使います。作り直す場合は、Chromium と日本語フォントを準備してください。使用例は Noto Sans JP と Python の pypdf 6.21.4 です。
+
+1. `node tools/visitor-guide.mjs --html` でA4のPDFと編集用HTMLを生成します。PDFだけなら `--html` を省略できます。図は実際のフクロウの命令列、QRはステーションの素材を使います。
+2. `python tools/verify_handout.py --fix` でコピー時に一部の漢字が部首になる場合の文字対応を直し、日本語、作品番号、全リンク、用紙を確認します。再検査だけなら `--fix` を省略します。
+3. PDFを開き、文字が重ならず、QRがスタジオのURLに戻ることを確認します。PDFのみを登録して `npm run offline` を実行します。
+
+GitHub Pagesへ展開するのは `dist/site/` のWeb用ファイル5点と来場者向けPDFの計6点です。GitHub Pagesにアップロード機能やAPIキーを配置していません。開発中の個人用プロジェクト、認証情報、実機ログ、VRChat SDKとQvPenの実体は配布対象外です。

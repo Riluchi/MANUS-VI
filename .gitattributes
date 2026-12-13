@@ -2,6 +2,7 @@
 *.cmd text eol=crlf
 *.bat text eol=crlf
 *.png binary
+*.pdf binary
 *.jpg binary
 *.woff2 binary
 *.zip binary

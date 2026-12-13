@@ -1,6 +1,6 @@
 # MANUS-VI · Trail Pen Studio
 
-[Open Studio in English](https://riluchi.github.io/MANUS-VI/?lang=en) · [Downloads](https://github.com/Riluchi/MANUS-VI/releases) · [Language reference](language/en.md) · [日本語](../README.md)
+[Open Studio in English](https://riluchi.github.io/MANUS-VI/?lang=en) · [Visitor handout PDF](https://riluchi.github.io/MANUS-VI/guide.pdf) · [Downloads](https://github.com/Riluchi/MANUS-VI/releases) · [Language reference](language/en.md) · [日本語](../README.md)
 
 Create pen drawings and 3D wireframes in a browser. Replay them stroke by stroke with a dedicated QvPen station in a compatible VRChat world. The gallery, lettering and SVG tools work without a sign-in or an API key. The demo world is under review. No public VRChat instance is linked here.
 
