@@ -4,11 +4,17 @@
 
 MANUS-VI があるワールドで、ひとつのペンを順番に使って遊びます。ワールドの紹介シーン「夕凪の線」は検証中です。ここではワールドの公開URLやアップロード済みの状態を案内していません。
 
+![夕凪の線で月夜のフクロウを再生したところ](station.png)
+
+Unity ClientSimでの表示例。配布用ステーションには写真の操作盤やボードを収録しています。周囲の建物と湖畔は紹介ワールド用です。
+
 ## ワールド制作者の手順
 
-1. VCC の Worlds プロジェクトを用意します。検証環境は Windows、Unity 2022.3.22f1、VRChat SDK Base / Worlds 3.10.6、[QvPen 3.3.15](https://github.com/ureishi/QvPen/releases/tag/v3.3.15) です。QvPen とSDKは個別に導入します。旧AI Trail Penと一部のスクリプトやGUIDを共有するので、既存プロジェクトは複製で試してください。
-2. 配布用の `MANUS-VI.unitypackage` を **Assets → Import Package → Custom Package…** から読み込み、**Tools → MANUS-VI → Add Drawing Station** で配置します。ワールド内にSDKのレイヤー・衝突設定とUI用EventSystemが必要です。ペンの床下待機位置がリスポーン判定より上にあることを確認してください。
+1. VCC の Worlds プロジェクトを用意します。検証環境は Windows、Unity 2022.3.22f1、VRChat SDK Base / Worlds 3.10.6、[QvPen 3.3.15](https://vpm.ureishi.net/install) です。QvPen とSDKは個別に導入します。旧AI Trail Penと一部のスクリプトやGUIDを共有するので、既存プロジェクトは複製で試してください。
+2. [配布用の `MANUS-VI.unitypackage`](https://github.com/Riluchi/MANUS-VI/releases/latest/download/MANUS-VI.unitypackage) を **Assets → Import Package → Custom Package…** から読み込み、**Tools → MANUS-VI → Add Drawing Station** で配置します。ワールド内にSDKのレイヤー・衝突設定とUI用EventSystemが必要です。ペンの待機位置はステーションの7m下です。リスポーン判定の高さを待機位置より下げてください。床が Y=0 なら −12m が目安です。親を含めて拡縮は (1, 1, 1) を保ちます。
 3. Windowsの **Build & Test** から試します。まず紹介ワールドとは別に、ワールド作者が設置したステーションで下記のチェックを行います。
+
+配置・操作の詳細は[同梱ガイド](../unity/Assets/AITrail/Station/MANUS-VI.md)を参照してください。リポジトリの [unity/Assets](../unity/Assets/) はソースから導入する場合のものです。`.meta` も含めてコピーし、配布パッケージとの二重導入を避けてください。
 
 ## 初めて遊ぶとき
 
