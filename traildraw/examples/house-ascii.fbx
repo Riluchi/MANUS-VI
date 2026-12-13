@@ -1,0 +1,52 @@
+; FBX 7.4.0 project file
+FBXHeaderExtension: {
+ FBXHeaderVersion: 1003
+ FBXVersion: 7400
+}
+GlobalSettings: {
+ Version: 1000
+ Properties70: {
+  P: "UpAxis","int","","A",2
+  P: "UpAxisSign","int","","A",1
+  P: "FrontAxis","int","","A",1
+  P: "FrontAxisSign","int","","A",-1
+  P: "CoordAxis","int","","A",0
+  P: "CoordAxisSign","int","","A",1
+  P: "UnitScaleFactor","double","","A",100
+ }
+}
+Objects: {
+Model: 1, "Model::Building", "Null" {
+  Version: 232
+  Properties70: {
+    P: "Lcl Translation","Lcl Translation","","A",10,20,30
+    P: "Lcl Rotation","Lcl Rotation","","A",0,0,90
+  }
+}
+Model: 2, "Model::Walls", "Mesh" {
+  Version: 232
+  Properties70: {
+  }
+}
+Model: 3, "Model::Roof", "Mesh" {
+  Version: 232
+  Properties70: {
+    P: "Lcl Translation","Lcl Translation","","A",0,0,2
+  }
+}
+Geometry: 4, "Geometry::Walls", "Mesh" {
+ Vertices: *24 { a: -1,-1,0,1,-1,0,1,1,0,-1,1,0,-1,-1,2,1,-1,2,1,1,2,-1,1,2 }
+ PolygonVertexIndex: *24 { a: 0,3,2,-2,0,1,5,-5,1,2,6,-6,2,3,7,-7,3,0,4,-8,4,5,6,-8 }
+}
+Geometry: 5, "Geometry::Roof", "Mesh" {
+ Vertices: *24 { a: -1,-1,0,1,-1,0,1,1,0,-1,1,0,0,-1,1,0,1,1,0,0,1,0,0,1.5 }
+ PolygonVertexIndex: *16 { a: 0,1,-5,3,5,-3,0,4,5,-4,4,1,2,-6,6,-8 }
+}
+}
+Connections: {
+ C: "OO",1,0
+ C: "OO",2,1
+ C: "OO",3,1
+ C: "OO",4,2
+ C: "OO",5,3
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <title>曲線と離れた輪郭のヨット</title>
+  <defs>
+    <path id="wave" d="M0 0 q8 -7 16 0 t16 0"/>
+  </defs>
+  <g fill="none" stroke="#233a54" stroke-width="2">
+    <path d="M55 98 H186 L163 118 H78 Z"/>
+    <path d="M119 22 C106 44 81 73 66 90 H119 Z"/>
+    <path d="M128 33 A90 68 0 0 1 174 90 L128 90 Z"/>
+    <g transform="translate(64 134)">
+      <use href="#wave"/>
+      <use href="#wave" x="79"/>
+    </g>
+  </g>
+  <circle cx="194" cy="33" r="11" fill="#ffb50d"/>
+</svg>

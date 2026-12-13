@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "manus-vi",
+  "version": "1.0.0",
+  "description": "Create, preview and validate 2D and 3D pen drawings for MANUS-VI.",
+  "author": { "name": "Riluchi" },
+  "homepage": "https://riluchi.github.io/MANUS-VI/",
+  "repository": "https://github.com/Riluchi/MANUS-VI",
+  "keywords": ["drawing", "wireframe", "VRChat", "plotter", "Japanese"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "MANUS-VI",
+        "shortDescription": "Draw 2D and 3D pen trails",
+        "longDescription": "Prepare pen drawings for a compatible MANUS-VI station in VRChat. Compose line art and diagrams, write Japanese labels, or turn a simple solid or STL mesh into a wireframe. With Python 3.10 or later, check the finished text against paste and stroke limits and preview its coordinates as SVG. Importing SVG paths additionally requires fontTools. The skills produce files for you to paste manually. They do not control VRChat or verify multiplayer playback.",
+        "developerName": "Riluchi",
+        "category": "Productivity",
+        "capabilities": ["Generate pen drawings", "Check drawing text", "Preview polylines"],
+        "websiteURL": "https://riluchi.github.io/MANUS-VI/",
+        "defaultPrompt": [
+          "Make a two-dimensional constellation quiz and keep its answer hidden.",
+          "Create a 350 mm wireframe sphere and show four views.",
+          "Check my drawing text for a missing final U and paste length."
+        ],
+        "brandColor": "#103D37",
+        "brandColorDark": "#FF9D73",
+        "composerIcon": "./assets/mark.svg",
+        "logo": "./assets/mark.svg"
+      },
+      "publication": {
+        "translations": {
+          "ja-JP": {
+            "subtitle": "2Dと3Dのペン画を作成・検査",
+            "description": "VRChat の MANUS-VI 対応ワールドで使える線画、図解、日本語の文字、立体のワイヤーフレームを作ります。Python 3.10 以降で筆数・点数・貼り付け文字数を調べ、SVG で完成形を確認できます。SVG の読み込みには fontTools が必要です。生成した TXT は利用者が手動で貼り付けます。VRChat の操作や同期確認は行いません。"
+          }
+        }
+      }
+    }
+  }
+}

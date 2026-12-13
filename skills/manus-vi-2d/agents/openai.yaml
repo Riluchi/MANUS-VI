@@ -1,0 +1,4 @@
+interface:
+  display_name: "MANUS-VI · 2D board"
+  short_description: "Draw and check 2D pen art and Japanese labels"
+  default_prompt: "Use $manus-vi-2d to make a pen drawing of a crescent moon and check the final TXT."

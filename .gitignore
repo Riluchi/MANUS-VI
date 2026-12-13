@@ -30,3 +30,5 @@ UserSettings/
 *.vrcw
 *.unitypackage
 *.zip
+/traildraw/fbx/ufbx-read-win64.exe
+/traildraw/fbx/ufbx-read

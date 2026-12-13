@@ -1,0 +1,4 @@
+interface:
+  display_name: "MANUS-VI · 3D origin"
+  short_description: "Make and verify wireframe pen drawings in millimetres"
+  default_prompt: "Use $manus-vi-3d to draw a 350 mm wireframe globe and preview it from four angles."
