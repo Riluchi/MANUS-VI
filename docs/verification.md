@@ -1,4 +1,29 @@
-# MANUS-VI v1.0.0 の動作確認
+# MANUS-VI の動作確認
+
+## v1.0.1 ｜ 始点の誤操作防止
+
+[導入と更新手順](world.md) ・ [配布ファイル](https://github.com/Riluchi/MANUS-VI/releases/tag/v1.0.1)
+
+2026年12月13日、Windows で Unity 2022.3.22f1、VRChat SDK Base / Worlds 3.10.6、QvPen 3.3.15 を使用しました。
+
+| 確認対象 | 結果 |
+|---|---|
+| 旧版での再現 | ClientSim で 3D の始点を掴んだまま Use を送ると、位置が固定され描画が始まりました。保持中の操作盤からの開始も再現しました。 |
+| 更新後の操作 | ClientSim で始点を掴んで移動し、Use を3回、操作盤の開始操作、Use 中の Drop を試しました。保持中と手放した直後は0筆のままで、手放した後に **Run text** を押すと指定した位置と向きに立方体が6筆18点で出ました。 |
+| パッケージ | 通常版、Creator 版、v1.0.0 の通常版を置いたシーンへの上書き更新を別々に実行。更新では配置済みの台を使い、インポートから再生確認まで保存済みシーンのハッシュは不変でした。3環境で帆船16筆99点、始点を約76 cm動かしてから立方体6筆18点、両モードのテキスト、停止と消去を確認。各筆の点は順に誤差1 mm未満。Creator から書き出した Studio ZIP は配布ファイルと完全一致。 |
+| SDK ビルド | 紹介ワールドと上記3環境でローカルビルドを再読込。最終 BuildReport は全て Succeeded、エラー0、警告0。通常版の初回試行は Unity の PlayerLoop 再入で失敗し、同一内容で再試行しました。途中ログの失敗表示だけで合否は判定していません。 |
+| 同期方式 | Unity の再起動後も描画担当の UdonBehaviour は Manual のままです。古い Use 表示や同期設定の混入は [検査ツール](../tools/check_station.py) と [回帰試験](../tests/portable/test_station.py) でも検出します。 |
+| VRChat の通常ワールド | Windows デスクトップで紹介ワールドのローカル版に入室し QvPen の起動を確認しました。 |
+| 別クライアント | 同じ Windows PC の VRChat 3クライアントによる診断用ワールドで、始点をスクリプトで移動・回転。キング34筆775点と描き手の退室後の引き継ぎ、消去、2Dの帆船16筆99点を確認。全11回の点列検査で形状・各筆内の点の順序が一致しました。 |
+| 途中参加 | 途中参加側でもキングの位置・向き・全点を復元。3回の観測で線オブジェクトを列挙すると最後の1筆が先頭に来ました。描いた順序での再生は保証していません。 |
+
+**実機レビュー待ち**　HMD の実際のグリップとトリガーの操作、通常ワールドを別々の PC で使ったときの表示と途中参加。VRChat へのワールドのアップロードは行っていません。
+
+**English** — In ClientSim, neither moving the held marker, pressing Use nor dropping it started a drawing. A new panel press after release drew the cube. Both packages and an in-place update passed local SDK builds. Three local VRChat clients reproduced the shapes in a scripted test. The late joiner enumerated the last stroke first. Headset controls and independent PCs await manual review.
+
+---
+
+# v1.0.0 の検証記録
 
 2026年12月13日。Windows PC向けの初回配布版です。判断を分けるため、Unity、VRChatの診断用ローカルワールド、通常のワールドで人が行う操作を別に記録します。
 

@@ -8,7 +8,7 @@ Create pen drawings and 3D wireframes in a browser. Replay them stroke by stroke
 
 1. Choose [Moonlit owl](https://riluchi.github.io/MANUS-VI/?lang=en#100002) or [Armillary sphere](https://riluchi.github.io/MANUS-VI/?lang=en#300002). Play or scrub the drawing. Drag the 3D preview to rotate it.
 2. Choose **Copy for VRChat**. On the station, select **Take pen**. Wait for your name, ask before erasing a previous drawing and select **Clear** if necessary.
-3. Select **2D board** or **3D origin**. In 3D, place and drop the marker. On PC, click the input, use **Ctrl+A → Backspace → Ctrl+V → Run text**. You can also enter a gallery code, select **Load code**, check the summary and choose **Run text**.
+3. Select **2D board** or **3D origin**. In 3D, position the marker and drop it before starting from the panel. Grabbing, using or dropping the marker never starts a drawing. On PC, click the input, use **Ctrl+A → Backspace → Ctrl+V → Run text**. You can also enter a gallery code, select **Load code**, check the summary and choose **Run text**.
 4. **Stop** cancels remaining strokes. **Return pen** leaves the drawing on display. **Clear** removes it. **Hide for me** only affects your own view.
 
 ## Create and share
