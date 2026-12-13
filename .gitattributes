@@ -11,3 +11,4 @@
 examples/*.txt text eol=lf
 web/codes.txt text eol=lf
 unity/Assets/** -text
+unity/Creator/Assets/** -text
