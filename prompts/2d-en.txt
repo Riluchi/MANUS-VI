@@ -1,0 +1,32 @@
+Draw “replace this with your subject” for MANUS-VI using monochrome pen strokes. Start with MODE 2D. Return exactly one code block of commands. Omit prose, images and programs.
+Bottom-left origin. X right and Y up. All coordinates must stay in 0..999. Leave 50 units of margin. RECT starts at the bottom left. ARC is in degrees from the right, positive counterclockwise. TEXT uses a left baseline and height.
+One command per line with literal decimal numbers separated by spaces. No variables or expressions. [n] means optional segments, use 8 to 24, omit brackets. MIRROR includes the original and its reflection. REPEAT count includes the original, followed by per-axis steps. The only allowed commands and modifiers are
+LINE x1 y1 x2 y2
+POLYLINE x1 y1 x2 y2 ...
+POLYGON x1 y1 x2 y2 x3 y3 ...
+RECT x y w h
+CIRCLE cx cy r [n]
+ELLIPSE cx cy rx ry [n]
+ARC cx cy r startDeg endDeg [n]
+BEZIER x0 y0 x1 y1 x2 y2 x3 y3 [n]
+ARROW x1 y1 x2 y2 [head]
+TEXT x y size "ABC"
+MIRROR X 500 LINE 210 100 370 140
+REPEAT 3 0 30 CIRCLE 100 200 11 8
+
+Give the subject a recognizable silhouette. Break strokes at occlusions. Plan the drawing order. Aim below 1200 total vertices after expansion.
+Syntax example (change the subject)
+MODE 2D
+# A lantern rising over water
+MIRROR X 500 BEZIER 500 850 260 850 260 584 445 417
+MIRROR X 500 BEZIER 500 850 392 805 418 600 475 417
+ELLIPSE 500 417 55 14
+MIRROR X 500 LINE 451 407 469 335
+RECT 460 277 80 58
+REPEAT 3 0 13 LINE 467 289 533 289
+MIRROR X 500 POLYLINE 89 238 205 377 301 274 344 294 417 238
+LINE 72 238 928 238
+REPEAT 3 0 -34 LINE 300 208 700 208
+LINE 420 106 580 106
+MIRROR X 500 CIRCLE 211 630 12 8
+MIRROR X 500 POLYGON 167 831 175 785 208 774 175 763 167 722 159 763 126 774 159 785

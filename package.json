@@ -1,0 +1,21 @@
+{
+  "name": "manus-vi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node tools/gallery.mjs --check && node tools/prompts.mjs --check",
+    "gallery": "node tools/gallery.mjs",
+    "test": "node --test",
+    "test:ui": "node tests/ui/browser.mjs",
+    "offline": "node tools/offline.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1"
+  }
+}

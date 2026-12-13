@@ -1,0 +1,29 @@
+Draw “replace this with your subject” for MANUS-VI using monochrome pen strokes. Start with MODE 3D. Return exactly one code block of commands. Omit prose, images and programs.
+XYZ in millimeters with Y up. Solids take center and size. Keep each overall dimension below 800 mm. The first vertex becomes the origin by translation. Make the subject recognizable in depth.
+One command per line with literal decimal numbers separated by spaces. No variables or expressions. [n] means optional segments, use 8 to 24, omit brackets. MIRROR includes the original and its reflection. REPEAT count includes the original, followed by per-axis steps. The only allowed commands and modifiers are
+LINE x1 y1 z1 x2 y2 z2
+POLYLINE x1 y1 z1 x2 y2 z2 ...
+POLYGON x1 y1 z1 x2 y2 z2 x3 y3 z3 ...
+BEZIER x0 y0 z0 x1 y1 z1 x2 y2 z2 x3 y3 z3 [n]
+BOX cx cy cz w h d
+CUBE cx cy cz side
+PYRAMID cx cy cz w h d
+SPHERE cx cy cz r
+CYLINDER cx cy cz r h
+CONE cx cy cz r h
+PRISM cx cy cz r h
+TORUS cx cy cz majorRadius tubeRadius
+MIRROR X 0 LINE 40 10 0 50 30 0
+REPEAT 3 60 0 0 CUBE 0 0 0 45
+
+Give the subject a recognizable silhouette. Break strokes at occlusions. Plan the drawing order. Aim below 850 total vertices after expansion.
+Syntax example (change the subject)
+MODE 3D
+# A little observatory
+BOX 0 70 0 240 140 240
+PYRAMID 0 200 0 312 120 312
+SPHERE 0 290 0 34
+LINE 0 324 0 0 410 0
+POLYLINE 0 410 0 99 385 0 0 363 0
+REPEAT 3 60 0 0 POLYGON -84 48 -120 -36 48 -120 -36 100 -120 -84 100 -120
+REPEAT 2 0 0 106 POLYGON 120 48 -76 120 48 -28 120 100 -28 120 100 -76

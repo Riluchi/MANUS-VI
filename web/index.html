@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="MANUS-VI は VRChat のトレイルペンのための制作室。絵を選ぶ、AIと描く、文字を書く、SVGを変換する。ブラウザだけで筆跡を確認できます。">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./studio.css">
+  <title>MANUS-VI — ペンスタジオ</title>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a href="./" class="logo" aria-label="MANUS-VI"><img src="./mark.svg" alt="" width="44" height="44"><span>MANUS<span class="hyphen">-</span>VI</span></a>
+      <div class="subtitle">TRAIL PEN<br>STUDIO</div>
+      <nav>
+        <button data-open="guide"><i data-icon="book"></i><span data-t="how">使い方</span></button>
+        <button data-open="kits"><i data-icon="box"></i><span data-t="kit">制作キット</span></button>
+        <a href="https://github.com/Riluchi/MANUS-VI" id="github" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i data-icon="github"></i></a>
+        <button id="language" aria-label="English / 日本語">EN</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>プレビューには JavaScript が必要です。<a href="https://github.com/Riluchi/MANUS-VI/tree/main/examples">作品のTXTはこちら / Download TXT</a>.</noscript>
+    <div class="studio">
+      <article class="board">
+        <div class="board-head">
+          <span id="mode" class="chip">2D BOARD</span>
+          <span id="caption"></span>
+          <span class="spacer"></span>
+          <button id="resetView" hidden data-label="reset"><i data-icon="reset"></i></button>
+          <button id="zoom" data-label="full"><i data-icon="zoom"></i></button>
+        </div>
+        <div id="surface">
+          <canvas id="canvas" width="800" height="800" role="img" aria-label="Pen drawing"></canvas>
+          <div id="tip" hidden></div>
+          <div class="empty" id="empty" role="status">読み込み中…</div>
+        </div>
+        <div class="player">
+          <button id="play" data-label="play"><i data-icon="play"></i></button>
+          <input type="range" id="progress" data-label="progress" min="0" max="1" value="1" step="1">
+          <output id="strokeCount">0 / 0</output>
+          <select id="speed" data-label="speed">
+            <option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="12">12×</option>
+          </select>
+        </div>
+      </article>
+      <section class="panel">
+        <div class="tabs" role="tablist" aria-label="Studio">
+          <button id="t-works" role="tab" aria-selected="true" aria-controls="works"><i data-icon="works"></i><span data-t="works">作品帖</span></button>
+          <button id="t-ai" role="tab" aria-selected="false" aria-controls="ai" tabindex="-1"><i data-icon="stars"></i><span data-t="ai">AI で描く</span></button>
+          <button id="t-letters" role="tab" aria-selected="false" aria-controls="letters" tabindex="-1"><i data-icon="type"></i><span data-t="letters">文字</span></button>
+          <button id="t-file" role="tab" aria-selected="false" aria-controls="file" tabindex="-1"><i data-icon="upload"></i><span data-t="file">読込</span></button>
+        </div>
+        <section class="pane" id="works" role="tabpanel" aria-labelledby="t-works">
+          <div class="heading">
+            <h1 data-t="select">作品を選ぶ</h1>
+            <button class="flat" id="quiz"><i data-icon="dice"></i><span data-t="quiz">お題で遊ぶ</span></button>
+          </div>
+          <div class="works" id="tiles"></div>
+          <div id="challenge" hidden>
+            <strong data-t="guess">何の絵でしょう？</strong>
+            <p data-t="guessHint">筆が進むのを見ながら、みんなで当ててみよう。</p>
+            <button class="secondary" id="endQuiz" data-t="finishQuiz">お題を終了</button>
+          </div>
+          <div id="linkLine">
+            <button id="workLink"><i data-icon="link"></i><span data-t="link">この作品のリンク</span></button>
+            <button id="reveal" hidden data-t="answer">答えを見る</button>
+            <button class="code" id="useCode" data-open="codes"><span data-t="code">作品コード</span> <b id="currentCode">—</b><i data-icon="next"></i></button>
+          </div>
+        </section>
+        <section class="pane" id="ai" role="tabpanel" aria-labelledby="t-ai" hidden>
+          <div class="heading"><h1 data-t="aiTitle">AI と描く</h1><div id="dimensions" class="segmented"><button aria-pressed="true" data-mode="2d">2D</button><button aria-pressed="false" data-mode="3d">3D</button></div></div>
+          <label for="subject" data-t="subject">1　描きたいもの</label>
+          <div class="row">
+            <input id="subject" maxlength="240" data-ph="subjectHint" autocomplete="off">
+            <button id="prompt" class="secondary"><i data-icon="copy"></i><span data-t="getPrompt">指示をコピー</span></button>
+          </div>
+          <p class="small" data-t="forAi">コピーした指示をお使いのAIに送ってください。</p>
+          <div class="row">
+            <label for="source" data-t="pasteAi">2　返ってきた命令文</label>
+            <button class="flat" id="demo" data-t="demo">作例を試す</button>
+          </div>
+          <textarea id="source" rows="6" maxlength="65537" data-ph="pasteHint" spellcheck="false" autocomplete="off"></textarea>
+          <div class="row secondary-actions">
+            <label class="tick"><input type="checkbox" id="reduce"><span data-t="opt">点を間引く</span></label>
+            <a href="https://github.com/Riluchi/MANUS-VI/tree/main/docs/language" id="syntax" target="_blank" rel="noopener"><span data-t="spec">命令の書き方</span><i data-icon="external"></i></a>
+          </div>
+        </section>
+        <section class="pane" id="letters" role="tabpanel" aria-labelledby="t-letters" hidden>
+          <div class="heading"><h1 data-t="typeTitle">文字を描く</h1><span class="tag">2D</span></div>
+          <label for="message" data-t="msg">日本語・英数字</label>
+          <textarea id="message" rows="4" maxlength="1001" data-ph="msgHint" spellcheck="false">夕凪の線</textarea>
+          <div class="settings">
+            <label><span data-t="style">飾り</span><select id="frame"><option data-t="plain" value="plain">なし</option><option data-t="framed" value="framed">額縁</option><option data-t="sparkle" value="sparkle" selected>星空</option></select></label>
+            <label><span data-t="align">文字揃え</span><select id="align"><option data-t="center" value="center">中央</option><option data-t="left" value="left">左</option><option data-t="right" value="right">右</option></select></label>
+          </div>
+          <div id="pages" hidden>
+            <button id="prev" data-label="prev"><i data-icon="prev"></i></button><b id="page"></b>
+            <button id="next" data-label="next"><i data-icon="next"></i></button>
+          </div>
+          <p class="small" data-t="multi">長文はページに分かれます。ページごとに貼り付けて描画してください。</p>
+        </section>
+        <section class="pane" id="file" role="tabpanel" aria-labelledby="t-file" hidden>
+          <div class="heading"><h1 data-t="import">線画を読み込む</h1><button class="flat" data-open="kits" data-t="offline">FBX・STL 変換</button></div>
+          <label id="drop" for="pick">
+            <i data-icon="upload"></i>
+            <strong data-t="choose">ファイルを選ぶか、ここにドロップ</strong>
+            <span>SVG · TXT · MANUS</span>
+            <input type="file" id="pick" accept=".svg,.txt,.manus">
+          </label>
+          <div class="row">
+            <label for="inputFile" id="filename" data-t="pasteFile">またはデータを貼り付け</label>
+            <button class="flat" id="sampleSvg" data-t="trySVG">SVG 作例</button>
+          </div>
+          <textarea id="inputFile" spellcheck="false" rows="4" maxlength="524289" data-ph="fileHint" autocomplete="off"></textarea>
+          <div class="row secondary-actions">
+            <label class="tick"><input type="checkbox" id="fitFile"><span data-t="opt">点を間引く</span></label>
+            <span class="small" data-t="private">端末内で処理</span>
+          </div>
+        </section>
+        <div class="export">
+          <div class="stats">
+            <span class="status" id="status"></span><span id="points"></span>
+            <span class="spacer"></span><span id="budget"></span>
+          </div>
+          <div class="meter"><span id="fill"></span></div>
+          <div id="issues" hidden aria-live="polite"></div>
+          <div class="actions">
+            <button id="copy" class="primary" disabled><i data-icon="copy"></i><span data-t="copy">VRChat 用にコピー</span></button>
+            <button id="share" class="square" data-label="share" hidden disabled><i data-icon="link"></i></button>
+            <button id="save" class="square" data-label="download" disabled><i data-icon="save"></i><span>TXT</span></button>
+          </div>
+          <p id="after" class="small" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span data-t="foot">VRChat ワールド「夕凪の線」のためのブラウザ版描画ツール</span>
+      <button class="flat" data-open="credits" data-t="credit">出典とライセンス</button>
+    </footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="heading"><h2 id="modal-title"></h2><button id="close" data-label="close"><i data-icon="close"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" aria-live="polite" role="status" hidden></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+MANUS-VI 用に「ここをお題に置き換える」を単色のペン画で表現してください。
+最初の行は MODE 3D。命令文だけを1つのコードブロックで返してください。画像、説明、SVG、プログラムは付けません。
+XYZの整数mm、上はY。立体は中心座標、幅X・高さY・奥行Z。全体の幅・高さ・奥行をそれぞれ800 mm以内に収める。最初の点は自動で原点へ移動し、他の点も同量移動する。奥行きのある造形にする。
+1行1命令、半角スペース区切り、すべて具体的な数値。変数・式・独自命令は禁止。[n] は任意の分割数で、括弧は書かない。曲線の分割数は8〜24程度。MIRRORは指定軸の座標で反転し元の形も描く。REPEATは元を含む回数と各軸の増分を指定。次の命令と例だけを使えます。
+LINE x1 y1 z1 x2 y2 z2
+POLYLINE x1 y1 z1 x2 y2 z2 ...
+POLYGON x1 y1 z1 x2 y2 z2 x3 y3 z3 ...
+BEZIER x0 y0 z0 x1 y1 z1 x2 y2 z2 x3 y3 z3 [n]
+BOX cx cy cz w h d
+CUBE cx cy cz side
+PYRAMID cx cy cz w h d
+SPHERE cx cy cz r
+CYLINDER cx cy cz r h
+CONE cx cy cz r h
+PRISM cx cy cz r h
+TORUS cx cy cz majorRadius tubeRadius
+MIRROR X 0 LINE 40 10 0 50 30 0
+REPEAT 3 60 0 0 CUBE 0 0 0 45
+
+余白を残し、主役の輪郭と特徴をはっきりさせる。手前に隠れる線を省き、離れた部分は別命令にする。再生順も考える。立体は点を多く使うので少数に絞り、展開後は合計850点を目指す。
+文法見本（題材は置き換えること）
+MODE 3D
+# A little observatory
+BOX 0 70 0 240 140 240
+PYRAMID 0 200 0 312 120 312
+SPHERE 0 290 0 34
+LINE 0 324 0 0 410 0
+POLYLINE 0 410 0 99 385 0 0 363 0
+REPEAT 3 60 0 0 POLYGON -84 48 -120 -36 48 -120 -36 100 -120 -84 100 -120
+REPEAT 2 0 0 106 POLYGON 120 48 -76 120 48 -28 120 100 -28 120 100 -76

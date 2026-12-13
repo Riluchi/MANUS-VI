@@ -1,0 +1,33 @@
+MANUS-VI 用に「ここをお題に置き換える」を単色のペン画で表現してください。
+最初の行は MODE 2D。命令文だけを1つのコードブロックで返してください。画像、説明、SVG、プログラムは付けません。
+左下原点、右がX正、上がY正。全点を0〜999に収め、周囲に50ほど余白を置く。RECTは左下と幅・高さ。ARCは右を0度として反時計回りが正。TEXTは左端・ベースライン・高さ・二重引用符の短文。
+1行1命令、半角スペース区切り、すべて具体的な数値。変数・式・独自命令は禁止。[n] は任意の分割数で、括弧は書かない。曲線の分割数は8〜24程度。MIRRORは指定軸の座標で反転し元の形も描く。REPEATは元を含む回数と各軸の増分を指定。次の命令と例だけを使えます。
+LINE x1 y1 x2 y2
+POLYLINE x1 y1 x2 y2 ...
+POLYGON x1 y1 x2 y2 x3 y3 ...
+RECT x y w h
+CIRCLE cx cy r [n]
+ELLIPSE cx cy rx ry [n]
+ARC cx cy r startDeg endDeg [n]
+BEZIER x0 y0 x1 y1 x2 y2 x3 y3 [n]
+ARROW x1 y1 x2 y2 [head]
+TEXT x y size "ABC"
+MIRROR X 500 LINE 210 100 370 140
+REPEAT 3 0 30 CIRCLE 100 200 11 8
+
+余白を残し、主役の輪郭と特徴をはっきりさせる。手前に隠れる線を省き、離れた部分は別命令にする。再生順も考える。50〜120命令を目安に、展開後は合計1200点以下を目指す。
+文法見本（題材は置き換えること）
+MODE 2D
+# A lantern rising over water
+MIRROR X 500 BEZIER 500 850 260 850 260 584 445 417
+MIRROR X 500 BEZIER 500 850 392 805 418 600 475 417
+ELLIPSE 500 417 55 14
+MIRROR X 500 LINE 451 407 469 335
+RECT 460 277 80 58
+REPEAT 3 0 13 LINE 467 289 533 289
+MIRROR X 500 POLYLINE 89 238 205 377 301 274 344 294 417 238
+LINE 72 238 928 238
+REPEAT 3 0 -34 LINE 300 208 700 208
+LINE 420 106 580 106
+MIRROR X 500 CIRCLE 211 630 12 8
+MIRROR X 500 POLYGON 167 831 175 785 208 774 175 763 167 722 159 763 126 774 159 785
