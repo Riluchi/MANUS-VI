@@ -11,7 +11,8 @@
 | ブラウザの命令変換 | [Unityの実装](../unity/Assets/AITrail/Runtime/TrailInput.cs)と[比較](../tests/engine/csharp.mjs)した7,144件のうち、7,076件は受理した点列が一致、67件は双方で拒否。16,001文字の1件は貼り付け上限を適用したWeb側だけが拒否 |
 | Pythonの命令変換 | [別経路で比較](../tests/portable/compare_parser.py)した1,051件のうち、216件は全点一致、835件は双方で拒否 |
 | Webスタジオ | [ブラウザ操作](../tests/ui/browser.mjs)で日英表示、画面幅5種、3D回転、クイズ、分割した日本語、共有リンク、ファイル入出力、異常入力と手動コピーを確認。ローカル配信・単体HTMLの54項目と公開サイトの53項目。クリップボードへの書込みはテスト用に置換 |
-| スキル | GitHubから公開スキル2個を空の一時フォルダーへ導入。含まれる30ファイルを原本と照合し、[新しい2作品](../examples/atelier/)を生成。CLIの再検査、末尾U欠損や上限超過も確認。[再生成テスト](../tests/portable/test_lessons.py) |
+| 配布 | [v1.0.0](https://github.com/Riluchi/MANUS-VI/releases/tag/v1.0.0) の9点と照合用ファイルを未ログインで取得し、全て配布元と一致。タグのソース237ファイル、単体HTMLと作例・イベント用ZIPの再生成も照合 |
+| スキル | GitHubからタグを指定して公開スキル2個を空の一時フォルダーへ導入。含まれる30ファイルを原本と照合し、[新しい2作品](../examples/atelier/)を生成。CLIの再検査、末尾U欠損や上限超過も確認。[再生成テスト](../tests/portable/test_lessons.py) |
 | Drawing Studio | 配布ZIPを別フォルダーで展開して文字、立体、SVG・FBX・STLの作例を変換。WindowsのTk画面で回転、プレビュー、保存、ページ切替、無効化を確認。コピーは模擬 |
 | Unity | 2022.3.22f1、VRChat SDK Base / Worlds 3.10.6と同梱UdonSharp、QvPen 3.3.15。紹介シーン、通常版の新規導入、ソースの新規導入の合計12件が単独実行で成功。3環境のWindows向けSDK出力を再読込。各最終BuildReportは Succeeded、エラー0、警告0 |
 | Creator | [通常版の全内容と同じことを照合](../tools/creator.py)。3つの追加アセットはEditor専用。空のUnity環境へのインポート、配置、書出し処理、ZIPのSHA-256、同名保存拒否、2D/3Dの再生を確認。OSのフォルダー選択画面は未操作 |
@@ -22,17 +23,35 @@
 
 ## VRChatクライアントで確認した範囲
 
-Windowsの同一PCで、ローカル専用の計測スクリプトを載せた診断シーンを使用しました。操作盤のイベントを呼び出し、各端末でQvPenの同期済みの線を読み取っています。確認対象は表示可能な線の座標です。人の目での見え方は別に確認します。
+**通常版**は、紹介シーンを収録したWindows向けローカルビルドから入室し、QvPen 3.3.15が初期化されるところまで確認しました。ここから下の操作試験は、同じPCのVRChatでローカル専用の計測スクリプトを追加した**診断版**です。配布版と同じステーションのイベントを呼び出し、QvPenのLineRendererから線の座標と有効状態を読み取っています。手で貼り付ける操作や人の目での見え方は別に確認します。
+
+### 公開コードを読み込む
+
+1クライアントで実際の[公開作品帖](https://riluchi.github.io/MANUS-VI/codes.txt)を参照し、2Dの100001と3Dの300001を30秒のキャッシュをまたいで個別に要求しました。どちらも入力欄は原本と一致し、読み込んで約2秒待っても線は0筆でした。Runの呼び出し後に帆船16筆99点、キング34筆775点を順番に照合し、全点の誤差は1 mm未満でした。作品間の消去と3Dへの切替も確認しました。この試験単体では他人への同期を判定していません。
+
+### 交代と途中参加
 
 - **2クライアントで完走**。後から入ったBがペンを借り、帆船の16筆・99点がAとBで一致。貸出中のAによる横取り・消去を拒否。Bが絵を残して返却し、Aが借りて消去。両者で空になり、3Dの立方体6筆・18点と原点の位置・向きも一致しました。
 - **3人目の途中参加**。別の試行で、帆船完成後にCが入室。16筆・99点と各筆の進む方向が一致しました。Cの線オブジェクトは16筆目、1〜15筆目の順で並びました。途中参加で完成図は復元されても、筆を描いた順序の再現は保証していません。
-- **初回3クライアント試行の制約**。その後の3D試験でBのプロセスが終了したため、この試行全体は失敗に分類しました。2人の完走結果と3人目の復元結果は別の観測です。
+- **3クライアントで再試行**。初回は途中参加後の3D試験でBが終了したので失敗として記録しています。別の部屋でやり直し、3人とも返却・交代・消去・3D立方体の計測を完了。全員で6筆18点と原点の位置・向きが一致しました。Cの帆船の列挙順に上記の差があり、総合判定は `ORDER_DIFFERENCE` です。
+
+### 長い入力と退室時の挙動
+
+| 試験 | 計測したこと |
+|---|---|
+| クイズ中止 | Bが再生中に返却できないことを確認。3筆で中止し、AとBとも答えが出ず、部分描画を消去 |
+| 入力欄と個別非表示 | Bの入力欄に[フクロウ](../examples/Owl.txt)全14,347文字（LF）をセット。Aは描画前に非表示にし、231本すべてが無効。Bは全線が有効。Bの入力から全点検査終了まで約50.6秒。通信時間だけを測った値ではありません |
+| 再表示と復元 | Aが表示を戻した後にCが途中参加。3人とも全231筆・1,393点と筆内の方向が一致。Cの列挙順は231筆目、1〜230筆目。ここでも総合判定に順序差を残しました |
+| 貸出期限 | BがKeep penで延長してから再び借りられる表示になるまで123.229秒。120秒の期限と返却待ちを含む実測です。3人の画面に対応する線は残り、Bが再度借りて消去 |
+| 描画中の退室 | 次のフクロウの描画中にBの診断クライアントを終了。AとCに各30筆が残り、Aが借り直して消去。2人に新しい帆船16筆99点が一致 |
+
+計測値は1台のWindows PCでの観測例です。端末性能や回線による違いがあります。
 
 [抜粋した観測データ](replay.json)には参加者の名前やログ本文を含めていません。座標の区切りは点内がカンマ、同じ筆の中が `/`、筆と筆の間が `|` です。2Dはボード座標、3Dは固定した原点からのmmです。`pose` は位置mmとクォータニオンの各成分を10万倍した整数です。時刻は各クライアントの計測開始からの経過です。`node --test tests/engine/captures.test.mjs` で元作品と突き合わせられます。このコマンドは記録の再照合だけを行います。
 
 ## 未検証・人によるレビュー待ち
 
-- 通常の紹介ワールドでのPCとHMDの操作感、別PC間の描画・交代・途中参加、通信が途切れた後の復帰、実時間の放置、長い作例が全員に届くまでの時間。VRChatへの公開アップロードは保留中です。
+- 通常の紹介ワールドでのPCとHMDの操作感、別PC間の描画・交代・途中参加、操作盤のキーボード貼り付け、回線障害後の復帰、ペンの貸出を管理するプレイヤー自身の退室、異なる環境での到着時間。VRChatへの公開アップロードは保留中です。
 - 実機でのスマホ、スタンドアロンVR、独自HTTPS配信先、異なる信頼設定の参加者による作品番号の利用。ブラウザの画面幅試験やClientSimの取得試験はこれらの代用になりません。
 - プラグイン版の公式ディレクトリ掲載・審査、各利用環境の自動スキル選択。配布ZIPとGitHub上の単体スキルから試せます。
 
@@ -44,4 +63,4 @@ Windowsの同一PCで、ローカル専用の計測スクリプトを載せた�
 
 ## English
 
-The station and source were tested in fresh Unity projects. The two-client diagnostic completed the lending, denial, clear and 3D handoff checks on one Windows PC. A third client restored all 16 sail strokes and 99 points in a different object order. That first three-client session later lost a participant and did not finish. Review the normal world on independent PCs and a headset before publication. The [recorded observations](replay.json) are scoped to the diagnostic local world.
+The station and source were tested in fresh Unity projects. The two-client diagnostic completed the lending, denial, clear and 3D handoff checks on one Windows PC. A third client restored all 16 sail strokes and 99 points in a different object order. The first three-client run lost a participant. All three finished on the next run, with matching cube geometry and origin. A separate trial restored all 231 owl strokes and 1,393 points for a late joiner with the same last-stroke-first enumeration difference. Local hiding, real-time expiry and recovery after the writer quit during drawing were observed. A single-client trial also loaded two published codes into an empty preview before explicit playback. Review the normal world on independent PCs and a headset before publication. The [recorded observations](replay.json) are scoped to the diagnostic local world.
