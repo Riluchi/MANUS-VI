@@ -51,7 +51,13 @@ function play(restart=false){
   }
   frame=requestAnimationFrame(tick);playLabel();
 }
+// An optional event host can add an invitation panel to its own local copy.
+function syncInvitation(result) {
+  $("event-code")?.dispatchEvent(new CustomEvent("manus:ink",{detail:result}));
+}
+window.addEventListener("manus:ready",()=>syncInvitation(drawing));
 function setDrawing(result,caption,empty="",failed=false){
+  syncInvitation(result);
   pause();
   drawing=result;
   pose=initialPose();
@@ -185,7 +191,7 @@ function switchTab(id){
 function onEdit(){
   // Never allow a copy of stale data while conversion is pending.
   clearTimeout(typedTimeout);
-  pause();drawing=null;
+  pause();drawing=null;syncInvitation(null);
   $("copy").disabled=$("share").disabled=$("save").disabled=true;
   state.page=0;
   state.pages=[];

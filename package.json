@@ -12,7 +12,8 @@
     "gallery": "node tools/gallery.mjs",
     "test": "node --test",
     "test:ui": "node tests/ui/browser.mjs",
-    "offline": "node tools/offline.mjs"
+    "offline": "node tools/offline.mjs",
+    "relay": "node tools/relay/server.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

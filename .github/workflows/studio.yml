@@ -39,10 +39,13 @@ jobs:
           npm test
           python -m unittest discover -s tests/portable
           npm run offline
+          python tools/extra_archives.py
+          python tools/extra_archives.py --check
       - name: Verify interactions without touching the clipboard
         run: |
           npx playwright install chromium --only-shell
           node tests/ui/browser.mjs --site
+          node tests/ui/relay.mjs
       - name: Package static browser files only
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
