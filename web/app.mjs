@@ -188,6 +188,9 @@ function onEdit(){
   pause();drawing=null;
   $("copy").disabled=$("share").disabled=$("save").disabled=true;
   state.page=0;
+  state.pages=[];
+  $("pages").hidden=true;
+  $("prev").disabled=$("next").disabled=true;
   typedTimeout=setTimeout(refresh,100);
 }
 

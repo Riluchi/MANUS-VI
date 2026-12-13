@@ -33,6 +33,7 @@ jobs:
           npm run check
           python docs/language/build_glyphs.py --check
           python tools/portable/sync_skills.py --check
+          python tools/check_station.py
       - name: Test compilers and build offline edition
         run: |
           npm test
@@ -41,12 +42,12 @@ jobs:
       - name: Verify interactions without touching the clipboard
         run: |
           npx playwright install chromium --only-shell
-          npm run test:ui
+          node tests/ui/browser.mjs --site
       - name: Package static browser files only
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: web
+          path: dist/site
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

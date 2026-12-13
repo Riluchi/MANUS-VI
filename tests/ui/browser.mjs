@@ -7,7 +7,7 @@ import { serve } from "../../tools/serve.mjs";
 import {compile} from "../../web/engine/index.mjs";
 import {pack,unpack} from "../../web/share.mjs";
 
-const server=serve();
+const server=serve(0,{production:process.argv.includes("--site")});
 await once(server,"listening");
 const live=process.argv.includes("--live");
 const local="http://127.0.0.1:"+server.address().port+"/MANUS-VI/";
@@ -19,7 +19,7 @@ mkdirSync(".local/shots",{recursive:true});
 let checks=0;
 async function open(url,w=1440,h=908,allowed=true) {
   const p=await browser.newPage({viewport:{width:w,height:h},acceptDownloads:true});
-  p.setDefaultTimeout(live?25000:8000);
+  p.setDefaultTimeout(live?45000:8000);
   p.on("pageerror",e=>errors.push(e.message));
   p.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text().slice(0,220))});
   p.on("request",req=>requests.push(req.url()));

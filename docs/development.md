@@ -18,15 +18,17 @@ npm start
 ## 再現と検証
 
 ```sh
+python tools/check_station.py
 npm ci --ignore-scripts
 npm run check
 npm test
 npm run offline
 npx playwright install chromium
 npm run test:ui
+node tests/ui/browser.mjs --site
 ```
 
-`npm run check` は作例と命令文テンプレート、`npm test` は変換・境界・共有リンクなどを検証します。`npm run offline` の出力は `dist/MANUS-VI.html`。ブラウザ試験は localhost と単体版を比較し、OSのクリップボードを変更しないよう書込みだけをテスト用に置き換えます。`node tests/ui/browser.mjs --live` は公開されたWeb版に対する読取・操作試験です。VRChatへの入力や同期試験は含みません。
+`npm run check` は作例と命令文テンプレート、`npm test` は変換・境界・共有リンクなどを検証します。`npm run offline` で単体版 `dist/MANUS-VI.html` と公開用 `dist/site/` を生成します。公開版はスクリプトを1本にまとめ、ワールドから読み取る `codes.txt` のURLを維持します。ブラウザ試験は localhost と単体版を比較し、OSのクリップボードを変更しないよう書込みだけをテスト用に置き換えます。`node tests/ui/browser.mjs --live` は公開されたWeb版に対する読取・操作試験です。VRChatへの入力や同期試験は含みません。
 
 [Python版の再現手順](portable/build.md) · [言語とパーサー検査](language/README.md) · [ワールド動作確認](world.md)
 

@@ -18,7 +18,8 @@ const hash=createHash("sha256").update(script).digest("base64");
 const catalog=load("web/codes.txt");
 readCatalog(catalog,compile);
 const svg="data:image/svg+xml;base64,"+Buffer.from(load("web/mark.svg")).toString("base64");
-const doc=load("web/index.html").replaceAll("./mark.svg",svg)
+const source=load("web/index.html");
+const doc=source.replaceAll("./mark.svg",svg)
   .replace("script-src 'self'",`script-src 'sha256-${hash}'`)
   .replace("connect-src 'self'","connect-src 'none'")
   .replace('<link rel="stylesheet" href="./studio.css">',()=>"<style>"+load("web/studio.css")+"</style>")
@@ -29,3 +30,17 @@ if(doc.includes("./app.mjs")||doc.includes("./studio.css")||!doc.includes("offli
 mkdirSync(root+"dist/",{recursive:true});
 writeFileSync(root+"dist/MANUS-VI.html",doc);
 console.log("dist/MANUS-VI.html",Buffer.byteLength(doc),"bytes");
+
+// On Pages, ship the tested browser program as one request. Keep the published
+// catalog URL stable for the VRChat station's authoring-time VRCUrl.
+const site=root+"dist/site/";
+mkdirSync(site,{recursive:true});
+const css=load("web/studio.css");
+const version=createHash("sha256").update(script).update(css).digest("hex").slice(0,12);
+const markup=source.replace("./app.mjs","./app.mjs?v="+version)
+                   .replace("./studio.css","./studio.css?v="+version);
+for (const [name,body] of Object.entries({
+  "index.html":markup,"mark.svg":load("web/mark.svg"),
+  "app.mjs":script,"studio.css":css,"codes.txt":catalog
+}))writeFileSync(site+name,body);
+console.log("dist/site/",version);
