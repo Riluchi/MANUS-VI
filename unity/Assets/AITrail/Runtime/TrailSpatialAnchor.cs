@@ -17,6 +17,9 @@ namespace Ptahdalia.AITrail
         // The optional parser follows a dual-mode station. Legacy 3D scenes always enable their origin.
         public TrailInput modeParser;
         public ManusTurn turn;
+        // Only the standalone King demo supports drawing with the pickup.
+        // Existing dual-mode prefabs already carry the parser, even before MANUS-VI.
+        public bool PanelStartOnly { get { return Utilities.IsValid(modeParser) || Utilities.IsValid(turn); } }
         public bool CanMove { get { return !Utilities.IsValid(turn) || turn._CanAct(); } }
         [UdonSynced] private bool locked;
         [UdonSynced] private Vector3 posePosition;
@@ -51,7 +54,7 @@ namespace Ptahdalia.AITrail
                 !Networking.IsOwner(gameObject) || !Networking.IsOwner(pickup.gameObject))
                 return false;
             var holder = pickup.currentPlayer;
-            if (pickup.IsHeld && (!Utilities.IsValid(holder) || !holder.isLocal)) return false;
+            if (pickup.IsHeld && (PanelStartOnly || !Utilities.IsValid(holder) || !holder.isLocal)) return false;
 
             _FinishTransfer();
             if (awaitingTransfer) return false;
@@ -123,7 +126,8 @@ namespace Ptahdalia.AITrail
             transferConfirmed = false;
             offeringPlayerId = sender.playerId;
             offeredRelease = release;
-            fixedOnReturn = drawFixed;
+            // Old senders can still request a sample. A station only accepts the pose.
+            fixedOnReturn = drawFixed && !PanelStartOnly;
             transferDeadline = Time.realtimeSinceStartup + 8f;
             grip.SendCustomNetworkEvent(NetworkEventTarget.Owner, nameof(TrailAnchorGrip._ReturnPlacement), release);
         }
@@ -183,7 +187,7 @@ namespace Ptahdalia.AITrail
         {
             if (!queuedFixed) return;
             queuedFixed = false;
-            if (!OriginEnabled || locked || !Networking.IsOwner(gameObject) || !Utilities.IsValid(pickup) ||
+            if (PanelStartOnly || !OriginEnabled || locked || !Networking.IsOwner(gameObject) || !Utilities.IsValid(pickup) ||
                 pickup.IsHeld || !Networking.IsOwner(pickup.gameObject)) return;
             var player = GetComponent<TrailPlayer>();
             if (Utilities.IsValid(player))

@@ -62,13 +62,13 @@ namespace Ptahdalia.AITrail
             player.aiSample = player.fixedSample;
             player.input.text = spatial ? volumeDraft : boardDraft;
             title.text = spatial ? "Trail Pen / 3D origin" : "Trail Pen / 2D board";
-            help.text = spatial ? "XYZ in millimetres. Move the cyan origin.\nUse it for the sample, or select Run text."
+            help.text = spatial ? "XYZ in mm. Move and drop the cyan origin.\nSelect Run sample or Run text here."
                 : "XY on the board: 0 to 999. Paste commands.\nClear the current drawing to switch modes.";
             player.status.text = spatial ? "3D ready. Pen owner operates the panel." : "2D ready. Pen owner operates the panel.";
             if (Utilities.IsValid(player.gallery))
             {
                 title.text = spatial ? "MANUS-VI   /   3D" : "MANUS-VI   /   2D";
-                help.text = spatial ? "Move the cyan origin. XYZ in mm." : "Paste XY commands or load a six-digit code.";
+                help.text = spatial ? "Move and drop the origin, then draw. XYZ in mm." : "Paste XY commands or load a six-digit code.";
                 player.status.text = "Clear the drawing before switching modes.";
                 player.gallery._Refresh();
             }

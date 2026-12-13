@@ -39,7 +39,10 @@ namespace Ptahdalia.AITrail
 
         public override void OnPickupUseDown()
         {
-            if (!Utilities.IsValid(anchor) || !anchor.OriginEnabled || anchor.Locked || !anchor.CanMove || !Utilities.IsValid(anchor.pickup) ||
+            // Some bindings send Use while positioning the origin. Do not drop,
+            // queue a sample or draw in response to any station pickup event.
+            if (!Utilities.IsValid(anchor) || anchor.PanelStartOnly) return;
+            if (!anchor.OriginEnabled || anchor.Locked || !anchor.CanMove || !Utilities.IsValid(anchor.pickup) ||
                 !Networking.IsOwner(gameObject) || !anchor.pickup.IsHeld) return;
             var holder = anchor.pickup.currentPlayer;
             if (!Utilities.IsValid(holder) || !holder.isLocal) return;

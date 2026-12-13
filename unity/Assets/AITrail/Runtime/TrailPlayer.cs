@@ -7,7 +7,10 @@ using VRC.Udon.Common.Interfaces;
 
 namespace Ptahdalia.AITrail
 {
-    [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
+    // The station's mode, anchor and gallery share this object and are Manual.
+    // With Worlds 3.10.6, mixing NoVariableSync here can flip the whole object's
+    // SyncMethod on scene load. The player itself has no synchronized fields.
+    [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
     public class TrailPlayer : UdonSharpBehaviour
     {
         public TrailInput parser;
@@ -129,6 +132,13 @@ namespace Ptahdalia.AITrail
                 return;
             }
             if (!CanWrite()) { Show("Take the pen before drawing."); return; }
+            // Reject panel presses while positioning, before parsing or throttling the next real press.
+            if (parser.spatial && spatialAnchor.PanelStartOnly && Utilities.IsValid(spatialAnchor.pickup) &&
+                spatialAnchor.pickup.IsHeld)
+            {
+                Show("Drop the origin, then start from this panel.");
+                return;
+            }
             if (Utilities.IsValid(gallery) && gallery.Occupied)
             {
                 Show("Clear the previous drawing before running again.");

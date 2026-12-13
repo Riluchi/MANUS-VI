@@ -29,6 +29,33 @@ def guid(data):
     return match[1].decode("ascii")
 
 
+def check_station_bindings(files):
+    """Check the serialized Worlds 3.10.6 component values before exporting a patch."""
+    prefab = files["Assets/AITrail/Station/MANUS-VI.prefab"][1]
+    components = re.split(rb"(?m)^--- !u!\d+ &-?\d+\s*$", prefab)
+    owners = {}
+    for name in ("TrailPlayer", "TrailSpatialAnchor", "TrailStationMode", "ManusGallery", "TrailAnchorGrip"):
+        stem = f"Assets/AITrail/Runtime/{name}"
+        ref, asset, _ = files[stem + ".asset"]
+        marker = b"programSource: {fileID: 11400000, guid: " + ref.encode() + b","
+        matches = [entry for entry in components if marker in entry]
+        require(len(matches) == 1, f"Expected one {name}")
+        obj = re.search(rb"m_GameObject: \{fileID: (-?\d+)\}", matches[0])
+        require(obj, f"Missing GameObject for {name}")
+        owners[name] = obj[1]
+        if name != "TrailAnchorGrip":
+            # UdonSharp BehaviourSyncMode.Manual = 4, VRChat Networking.SyncType.Manual = 3.
+            require(b"[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]" in files[stem + ".cs"][1], name)
+            require(re.search(rb"(?m)^  behaviourSyncMode: 4\r?$", asset), f"Manual program: {name}")
+            require(re.search(rb"(?m)^  _syncMethod: 3\r?$", matches[0]), f"Manual instance: {name}")
+    grip = owners.pop("TrailAnchorGrip")
+    require(len(set(owners.values())) == 1 and grip not in owners.values(), "Separate placement and playback")
+    key = b"m_GameObject: {fileID: " + grip + b"}"
+    pickups = [entry for entry in components if key in entry and b"  UseText:" in entry]
+    require(len(pickups) == 1 and re.search(rb"(?m)^  UseText: *(?:''|\"\")?\r?$", pickups[0]),
+            "Origin must have no drawing prompt")
+
+
 def source():
     ids, files, programs = set(), {}, {}
     for entry in sorted((UNITY / "Assets").rglob("*")):
@@ -59,6 +86,7 @@ def source():
     require(URL in (TRAIL / "Runtime/ManusCatalog.cs").read_bytes(), "URL")
     require(URL in (TRAIL / "Station/MANUS-VI.prefab").read_bytes(), "Prefab URL")
     require(len(files) == 31 and len(programs) == 8, "Review any new dependencies")
+    check_station_bindings(files)
     print(f"{len(files)} authored assets, {len(programs)} program references, {len(SAMPLES)} drawings")
     return files, programs
 
